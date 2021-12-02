@@ -37,8 +37,6 @@ $ openssl genrsa -out $NAME.key 2048
 #Create a certificate-signing request (answer all questions)
 $ openssl req -new -key $NAME.key -out $NAME.csr
 
-# Create a certificate-signing request
-$ openssl req -new -key $NAME.key -out $NAME.csr
 # Create a config file for the extensions (paste the following command)
 $ >$NAME.ext cat <<-EOF
 authorityKeyIdentifier=keyid,issuer
@@ -64,5 +62,9 @@ $ ./xerock -c <path to file>/mydomain.com.crt -k <path_to_file>/mydomain.com.key
 
 Access the [interface](https://rnascunha.github.io/xerock) and try to connect to the the *daemon* using SSL.
 
-This tutorial was based at this [anwser](https://stackoverflow.com/a/60516812).
+If you need to convert your PEM certificate to a CRT format, user this command:
+```
+openssl x509 -outform der -in myCA.pem -out myCA.crt
+```
 
+This tutorial was based at this [anwser](https://stackoverflow.com/a/60516812).
